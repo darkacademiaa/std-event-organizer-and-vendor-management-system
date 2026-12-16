@@ -1,0 +1,12 @@
+# depslib dependency file v1.0
+1797401031 source:d:\tel u data\kumpulan materi informatika semester 3\struktur data\materi dari kampus\tugas\tugas besar std mll\tubesmll\main.cpp
+	"MLL01.h"
+
+1797398777 d:\tel u data\kumpulan materi informatika semester 3\struktur data\materi dari kampus\tugas\tugas besar std mll\tubesmll\mll01.h
+	<iostream>
+	<string>
+	<cstdlib>
+
+1797401039 source:d:\tel u data\kumpulan materi informatika semester 3\struktur data\materi dari kampus\tugas\tugas besar std mll\tubesmll\mll01.cpp
+	"MLL01.h"
+
