@@ -9,7 +9,7 @@ Aplikasi ini memungkinkan pengguna untuk mengelola informasi event dan vendor, m
 Struktur data yang digunakan terdiri dari:
 
 - **Multi Linked-List (MLL-01):** Mengelola hubungan many-to-many antara event dan vendor melalui list relasi.
-- **Binary Search Tree (BST):** Mengindeks data vendor berdasarkan ID vendor untuk mendukung operasi pencarian dan pengelolaan data.
+- **Binary Search Tree (BST):** Mengindeks data vendor berdasarkan ID vendor untuk mendukung operasi pencarian dan penampilan data terurut.
 
 ## Struktur Data
 
@@ -38,16 +38,15 @@ Operasi BST yang diimplementasikan:
 - Inorder traversal
 - Preorder traversal
 - Postorder traversal
-- Menghitung jumlah node
-- Menghitung tinggi tree
 
 ## Fitur Program
 
 ### 1. Manajemen Data
 - Menambahkan data event.
 - Menambahkan data vendor.
+- Menolak ID event atau ID vendor yang sudah digunakan.
 - Menghapus data event beserta seluruh relasinya.
-- Menghapus data vendor beserta seluruh relasinya dan node BST terkait.
+- Menghapus data vendor beserta seluruh relasinya dan melepas node BST terkait.
 
 ### 2. Manajemen Relasi
 - Menghubungkan event dengan vendor.
@@ -74,25 +73,58 @@ Operasi BST yang diimplementasikan:
 - Menampilkan status penggunaan budget, termasuk jumlah kelebihan atau sisa budget.
 
 ### 6. Data Dummy
-Menyediakan fitur untuk memasukkan data contoh event, vendor, dan relasi agar program dapat langsung dicoba.
+Menyediakan fitur untuk memasukkan data contoh berupa 3 event, 5 vendor, dan 5 relasi agar program dapat langsung dicoba.
+
+## Menu Program
+
+### Menu Utama
+
+| No | Menu | Keterangan |
+|---|---|---|
+| 1 | Tambah Data | Membuka submenu tambah event atau vendor. |
+| 2 | Hapus Data | Membuka submenu hapus event atau vendor. |
+| 3 | Hubungkan Event dengan Vendor | Membuat relasi antara satu event dan satu vendor. |
+| 4 | Putuskan Relasi Event-Vendor | Menghapus relasi antara satu event dan satu vendor. |
+| 5 | Tampilkan Data | Membuka submenu tampilan data. |
+| 6 | Cari Data | Membuka submenu pencarian event atau vendor. |
+| 7 | Cek Total Biaya Vendor VS Budget Event | Membandingkan total tarif vendor dengan budget event. |
+| 8 | Isi Data Dummy | Memasukkan data contoh. |
+| 0 | Keluar | Mengakhiri program. |
+
+### Submenu Tampilkan Data
+
+1. Tampilkan semua event beserta vendornya
+2. Tampilkan semua vendor (urutan list)
+3. Tampilkan vendor dari satu event
+4. Tampilkan event dari satu vendor
+5. Tampilkan event yang belum punya vendor
+6. Tampilkan vendor yang belum dipakai event
+7. Tampilkan vendor (inorder BST)
+8. Tampilkan vendor (preorder BST)
+9. Tampilkan vendor (postorder BST)
+10. Tampilkan vendor berdasarkan kategori
 
 ## Struktur File
 
 ```text
-Event-Organizer-Vendor-Management/
+std-event-organizer-and-vendor-management-system/
 │
 ├── main.cpp
 ├── MLL01.h
 ├── MLL01.cpp
+├── TubesMLL.cbp
 └── README.md
 ```
 
 | File | Deskripsi |
 |---|---|
-| `main.cpp` | Program utama yang mengatur menu, input pengguna, dan pemanggilan operasi. |
+| `main.cpp` | Program utama yang mengatur menu, submenu, input pengguna, dan pemanggilan operasi. |
 | `MLL01.h` | Header yang berisi deklarasi struktur data, tipe data, dan prototype subprogram. |
 | `MLL01.cpp` | Implementasi operasi linked-list, relasi MLL, BST, dan pengelolaan data. |
+| `TubesMLL.cbp` | File project Code::Blocks. |
 | `README.md` | Dokumentasi proyek. |
+
+Folder `bin` dan `obj` serta file `.depend` dan `.layout` merupakan hasil build dan pengaturan Code::Blocks.
 
 ## Teknologi yang Digunakan
 
@@ -105,10 +137,9 @@ Event-Organizer-Vendor-Management/
 
 ### Menggunakan Code::Blocks
 1. Buka Code::Blocks.
-2. Buat atau buka project C++.
-3. Tambahkan `main.cpp`, `MLL01.cpp`, dan `MLL01.h` ke dalam project.
-4. Pastikan seluruh file berada dalam direktori yang sesuai.
-5. Compile dan jalankan program.
+2. Buka file project `TubesMLL.cbp`, atau buat project C++ baru dan tambahkan `main.cpp`, `MLL01.cpp`, dan `MLL01.h`.
+3. Pastikan seluruh file berada dalam direktori yang sama.
+4. Compile dan jalankan program.
 
 ### Menggunakan g++
 
@@ -132,10 +163,12 @@ EventOrganizer.exe
 
 ## Catatan Penggunaan
 
+- Program dirancang untuk **Windows**. Tampilan memakai `system("cls")` dan `system("pause")`, sehingga pada Linux atau macOS layar tidak dibersihkan dan jeda tidak berfungsi.
 - ID event dan ID vendor digunakan sebagai identitas unik masing-masing data.
 - Vendor yang terhubung dengan suatu event akan menjadi bagian dari list relasi event tersebut.
 - Penghapusan event tidak menghapus data vendor yang sebelumnya terhubung.
-- Penghapusan vendor akan menghapus seluruh relasi yang mengarah ke vendor tersebut serta menghapus node terkait dari BST.
+- Penghapusan vendor akan menghapus seluruh relasi yang mengarah ke vendor tersebut serta melepas node terkait dari BST.
+- Key BST berupa string (`idVendor`), sehingga urutannya dibandingkan per karakter. Contohnya `V10` berada sebelum `V2`.
 - Data yang dimasukkan selama program berjalan disimpan dalam struktur data di memori dan tidak disimpan secara permanen ke database atau file eksternal.
 - Input teks menggunakan `cin >>`, sehingga input atribut teks diberikan sebagai satu token tanpa spasi.
 
